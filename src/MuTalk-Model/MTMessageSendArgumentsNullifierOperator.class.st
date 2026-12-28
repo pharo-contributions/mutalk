@@ -40,7 +40,7 @@ MTMessageSendArgumentsNullifierOperator >> newNodeFrom: anOldNode [
 	| nodeCopy whichToReplace |
 	nodeCopy := anOldNode copy.
 	whichToReplace := nodeCopy arguments at: self whichArgument.
-	whichToReplace replaceWith: (RBLiteralValueNode value: nil).
+	whichToReplace replaceWith: ((self class astClassNamed: #LiteralValueNode) value: nil).
 	^ nodeCopy
 ]
 

@@ -21,5 +21,5 @@ MTEmptyMethodOperator >> description [
 { #category : 'applying' }
 MTEmptyMethodOperator >> newNodeFrom: anOldNode [
 
-	^ RBSequenceNode statements: #(  )
+	^ (self class astClassNamed: #SequenceNode) statements: #(  )
 ]

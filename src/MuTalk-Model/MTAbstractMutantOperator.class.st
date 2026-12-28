@@ -13,6 +13,18 @@ MTAbstractMutantOperator class >> allConcreteSubclasses [
 ]
 
 { #category : 'accessing' }
+MTAbstractMutantOperator class >> astClassNamed: aName [
+	"Answer the class of the parser or of its nodes that has this name, given without its prefix.
+	Pharo 13 renamed these classes: RBParser became OCParser."
+
+	| prefix |
+	prefix := SystemVersion current major >= 13
+		          ifTrue: [ 'OC' ]
+		          ifFalse: [ 'RB' ].
+	^ self environment at: (prefix , aName) asSymbol
+]
+
+{ #category : 'accessing' }
 MTAbstractMutantOperator class >> contents [
 	"This returns only the traditional operators "
 
@@ -30,7 +42,7 @@ MTAbstractMutantOperator class >> isAbstract [
 { #category : 'as yet unclassified' }
 MTAbstractMutantOperator class >> recursionsDetectionStatement [
 
-	^ RBParser parseExpression:
+	^ (self astClassNamed: #Parser) parseExpression:
 		  ('MuTalkInfiniteRecursionError onCount: {1}' format: { self recursionsDetectionThreshold } )
 ]
 

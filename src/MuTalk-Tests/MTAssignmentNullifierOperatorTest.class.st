@@ -52,25 +52,19 @@ MTAssignmentNullifierOperatorTest >> methodWithTwoSendersModifiedSecond [
 { #category : 'accessing' }
 MTAssignmentNullifierOperatorTest >> newNodeOneSender [
 
-	^ RBAssignmentNode
-		  variable: (RBVariableNode named: #i)
-		  value: (RBLiteralValueNode value: nil)
+	^ self parseExpression: 'i := nil'
 ]
 
 { #category : 'accessing' }
 MTAssignmentNullifierOperatorTest >> newNodeTwoSendersFirst [
 
-	^ RBAssignmentNode
-		  variable: (RBVariableNode named: #i)
-		  value: (RBLiteralValueNode value: nil)
+	^ self parseExpression: 'i := nil'
 ]
 
 { #category : 'accessing' }
 MTAssignmentNullifierOperatorTest >> newNodeTwoSendersSecond [
 
-	^ RBAssignmentNode
-		  variable: (RBVariableNode named: #j)
-		  value: (RBLiteralValueNode value: nil)
+	^ self parseExpression: 'j := nil'
 ]
 
 { #category : 'accessing' }

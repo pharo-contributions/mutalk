@@ -16,11 +16,11 @@ MTParseRewriterMutantOperator class >> isAbstract [
 MTParseRewriterMutantOperator >> applyTo: anOldNode [
 
 	| rewriter |
-	rewriter := RBParseTreeRewriter new.
+	rewriter := (self class astClassNamed: #ParseTreeRewriter) new.
 	rewriter
 		replace: self expressionToReplace
 		withValueFrom: [ :oNode | | aNewNode |
-			aNewNode := RBParser parseRewriteExpression: self newExpression.
+			aNewNode := (self class astClassNamed: #Parser) parseRewriteExpression: self newExpression.
 			aNewNode copyInContext: rewriter context ].
 	rewriter executeTree: anOldNode copy.
 	^ rewriter tree
@@ -36,13 +36,13 @@ MTParseRewriterMutantOperator >> modifiedSourceFor: aCompiledMethod with: aParse
 
 	
 	| rewriter parser number nNode |
-	rewriter := RBParseTreeRewriter new.
+	rewriter := (self class astClassNamed: #ParseTreeRewriter) new.
 	number := aNumber.
 	parser := aParseTree copy.
 	rewriter
 		replace: self expressionToReplace
 		withValueFrom: [ :oNode |
-			nNode := RBParser parseRewriteExpression: anExpression.
+			nNode := (self class astClassNamed: #Parser) parseRewriteExpression: anExpression.
 			nNode := nNode copyInContext: rewriter context.
 			nNode ]
 		when: [ :node |
@@ -77,7 +77,7 @@ MTParseRewriterMutantOperator >> nodeToMutateWith: aMTMethodMutation [
 	| n searcher |
 	n := 1.
 	
-	searcher := RBParseTreeSearcher new
+	searcher := (self class astClassNamed: #ParseTreeSearcher) new
 		            matches: self expressionToReplace
 		            do: [ :node :answer | 
 			            n = aMTMethodMutation nodeNumber ifTrue: [ ^ node ].
@@ -91,7 +91,7 @@ MTParseRewriterMutantOperator >> nodeToMutateWith: aMTMethodMutation [
 MTParseRewriterMutantOperator >> timesToApplyIn: aCompiledMethod with: aParseTree [ 
 	"Evaluates how many times can the operator be applyied"	
 	|searcher timesToApply|
-	searcher := RBParseTreeSearcher new.
+	searcher := (self class astClassNamed: #ParseTreeSearcher) new.
 	timesToApply := 0.
 	searcher matches:self expressionToReplace do:[:node :answer | timesToApply := timesToApply + 1].
 	searcher executeTree: aParseTree copy.

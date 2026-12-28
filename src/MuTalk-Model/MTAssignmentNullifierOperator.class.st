@@ -23,6 +23,6 @@ MTAssignmentNullifierOperator >> newNodeFrom: anOldNode [
 
 	| nodeCopy |
 	nodeCopy := anOldNode copy.
-	nodeCopy value: (RBLiteralValueNode value: nil).
+	nodeCopy value: ((self class astClassNamed: #LiteralValueNode) value: nil).
 	^ nodeCopy
 ]

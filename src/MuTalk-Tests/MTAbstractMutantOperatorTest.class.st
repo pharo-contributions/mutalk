@@ -107,7 +107,7 @@ MTAbstractMutantOperatorTest >> compareSource: aSource withSourceInMethod: aComp
 { #category : 'formatting' }
 MTAbstractMutantOperatorTest >> formattedStringFor: aMethodString [
 
-	^ (RBParser parseMethod: aMethodString) formattedCode
+	^ (self parserClass parseMethod: aMethodString) formattedCode
 ]
 
 { #category : 'accessing' }
@@ -156,6 +156,18 @@ MTAbstractMutantOperatorTest >> operator [
 MTAbstractMutantOperatorTest >> operatorDescription [
 
 	^ self operator description
+]
+
+{ #category : 'accessing' }
+MTAbstractMutantOperatorTest >> parseExpression: aString [
+
+	^ self parserClass parseExpression: aString
+]
+
+{ #category : 'accessing' }
+MTAbstractMutantOperatorTest >> parserClass [
+
+	^ MTAbstractMutantOperator astClassNamed: #Parser
 ]
 
 { #category : 'tests' }

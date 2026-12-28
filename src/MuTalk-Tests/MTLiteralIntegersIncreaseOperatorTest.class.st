@@ -47,19 +47,19 @@ MTLiteralIntegersIncreaseOperatorTest >> methodWithTwoSendersModifiedSecond [
 { #category : 'accessing' }
 MTLiteralIntegersIncreaseOperatorTest >> newNodeOneSender [
 
-	^ RBLiteralValueNode value: 2
+	^ self parseExpression: '2'
 ]
 
 { #category : 'accessing' }
 MTLiteralIntegersIncreaseOperatorTest >> newNodeTwoSendersFirst [
 
-	^ RBLiteralValueNode value: 2
+	^ self parseExpression: '2'
 ]
 
 { #category : 'accessing' }
 MTLiteralIntegersIncreaseOperatorTest >> newNodeTwoSendersSecond [
 
-	^ RBLiteralValueNode value: 3
+	^ self parseExpression: '3'
 ]
 
 { #category : 'accessing' }

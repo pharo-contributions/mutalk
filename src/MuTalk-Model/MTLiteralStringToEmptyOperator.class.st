@@ -22,5 +22,5 @@ MTLiteralStringToEmptyOperator >> description [
 { #category : 'applying' }
 MTLiteralStringToEmptyOperator >> newNodeFrom: anOldNode [
 
-	^ RBLiteralValueNode value: ''
+	^ (self class astClassNamed: #LiteralValueNode) value: ''
 ]

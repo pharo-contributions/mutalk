@@ -22,5 +22,5 @@ MTLiteralIntegersToZeroOperator >> description [
 { #category : 'applying' }
 MTLiteralIntegersToZeroOperator >> newNodeFrom: anOldNode [
 
-	^ RBLiteralValueNode value: 0
+	^ (self class astClassNamed: #LiteralValueNode) value: 0
 ]

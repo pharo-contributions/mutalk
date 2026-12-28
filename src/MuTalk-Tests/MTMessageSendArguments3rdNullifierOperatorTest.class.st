@@ -67,45 +67,19 @@ MTMessageSendArguments3rdNullifierOperatorTest >> methodWithTwoSendersModifiedSe
 { #category : 'accessing' }
 MTMessageSendArguments3rdNullifierOperatorTest >> newNodeOneSender [
 
-	^ RBMessageNode
-	receiver: (RBVariableNode named: #o)
-	selector: (RBSelectorNode value: #collect:from:to:)
-	arguments: {
-			(RBBlockNode
-				 arguments: { (RBVariableNode named: #s) }
-				 body: (RBSequenceNode statements: { (RBVariableNode named: #s) })).
-			(RBLiteralValueNode value: 0).
-			(RBLiteralValueNode value: nil) }
+	^ self parseExpression: 'o collect: [ :s | s ] from: 0 to: nil'
 ]
 
 { #category : 'accessing' }
 MTMessageSendArguments3rdNullifierOperatorTest >> newNodeTwoSendersFirst [
 
-	^ RBMessageNode
-		  receiver: (RBVariableNode named: #o)
-		  selector: (RBSelectorNode value: #collect:from:to:)
-		  arguments: {
-				  (RBBlockNode
-					   arguments: { (RBVariableNode named: #s) }
-					   body:
-					   (RBSequenceNode statements: { (RBVariableNode named: #s) })).
-				  (RBLiteralValueNode value: 0).
-				  (RBLiteralValueNode value: nil) }
+	^ self parseExpression: 'o collect: [ :s | s ] from: 0 to: nil'
 ]
 
 { #category : 'accessing' }
 MTMessageSendArguments3rdNullifierOperatorTest >> newNodeTwoSendersSecond [
 
-	^ RBMessageNode
-		  receiver: (RBVariableNode named: #o)
-		  selector: (RBSelectorNode value: #collect:from:to:)
-		  arguments: {
-				  (RBBlockNode
-					   arguments: { (RBVariableNode named: #s) }
-					   body:
-					   (RBSequenceNode statements: { (RBVariableNode named: #s) })).
-				  (RBLiteralValueNode value: 0).
-				  (RBLiteralValueNode value: nil) }
+	^ self parseExpression: 'o collect: [ :s | s ] from: 0 to: nil'
 ]
 
 { #category : 'accessing' }
