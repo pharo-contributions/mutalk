@@ -44,19 +44,19 @@ MTLiteralBooleanNegateOperatorTest >> methodWithTwoSendersModifiedSecond [
 { #category : 'accessing' }
 MTLiteralBooleanNegateOperatorTest >> newNodeOneSender [
 
-	^ RBLiteralValueNode value: false
+	^ self parseExpression: 'false'
 ]
 
 { #category : 'accessing' }
 MTLiteralBooleanNegateOperatorTest >> newNodeTwoSendersFirst [
 
-	^ RBLiteralValueNode value: false
+	^ self parseExpression: 'false'
 ]
 
 { #category : 'accessing' }
 MTLiteralBooleanNegateOperatorTest >> newNodeTwoSendersSecond [
 
-	^ RBLiteralValueNode value: true
+	^ self parseExpression: 'true'
 ]
 
 { #category : 'accessing' }

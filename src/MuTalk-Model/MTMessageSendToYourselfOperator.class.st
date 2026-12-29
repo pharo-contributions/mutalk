@@ -23,5 +23,5 @@ MTMessageSendToYourselfOperator >> newNodeFrom: anOldNode [
 
 	| nodeCopy |
 	nodeCopy := anOldNode copy.
-	^ RBMessageNode receiver: nodeCopy receiver selector: (RBSelectorNode value: #yourself)
+	^ (self class astClassNamed: #MessageNode) receiver: nodeCopy receiver selector: ((self class astClassNamed: #SelectorNode) value: #yourself)
 ]

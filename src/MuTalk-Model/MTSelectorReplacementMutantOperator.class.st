@@ -20,7 +20,7 @@ MTSelectorReplacementMutantOperator >> description [
 { #category : 'applying' }
 MTSelectorReplacementMutantOperator >> expressionToReplace [ 
 	| oldString |
-	oldString := RBParseTreeSearcher buildSelectorString: self oldSelector.
+	oldString := (self class astClassNamed: #ParseTreeSearcher) buildSelectorString: self oldSelector.
 	^'``@object ' , oldString
 	
 ]
@@ -28,7 +28,7 @@ MTSelectorReplacementMutantOperator >> expressionToReplace [
 { #category : 'applying' }
 MTSelectorReplacementMutantOperator >> newExpression [ 
 	| newString |
-	newString := RBParseTreeSearcher buildSelectorString: self newSelector.
+	newString := (self class astClassNamed: #ParseTreeSearcher) buildSelectorString: self newSelector.
 	^'``@object ' , newString
 
 ]

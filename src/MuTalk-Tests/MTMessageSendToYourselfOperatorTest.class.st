@@ -50,25 +50,19 @@ MTMessageSendToYourselfOperatorTest >> methodWithTwoSendersModifiedSecond [
 { #category : 'accessing' }
 MTMessageSendToYourselfOperatorTest >> newNodeOneSender [
 
-	^ RBSequenceNode statements: { (RBMessageNode
-			   receiver: (RBVariableNode named: #self)
-			   selector: (RBSelectorNode value: #yourself)) }
+	^ self parseExpression: 'self yourself'
 ]
 
 { #category : 'accessing' }
 MTMessageSendToYourselfOperatorTest >> newNodeTwoSendersFirst [ 
 
-	^ RBSequenceNode statements: { (RBMessageNode
-			   receiver: (RBVariableNode named: #Dictionary)
-			   selector: (RBSelectorNode value: #yourself)) }
+	^ self parseExpression: 'Dictionary yourself'
 ]
 
 { #category : 'accessing' }
 MTMessageSendToYourselfOperatorTest >> newNodeTwoSendersSecond [
 
-	^ RBSequenceNode statements: { (RBMessageNode
-			   receiver: (RBVariableNode named: #dict)
-			   selector: (RBSelectorNode value: #yourself)) }
+	^ self parseExpression: 'dict yourself'
 ]
 
 { #category : 'accessing' }

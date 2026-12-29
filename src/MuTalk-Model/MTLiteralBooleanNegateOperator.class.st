@@ -22,5 +22,5 @@ MTLiteralBooleanNegateOperator >> description [
 { #category : 'applying' }
 MTLiteralBooleanNegateOperator >> newNodeFrom: anOldNode [
 
-	^ RBLiteralValueNode value: anOldNode value not
+	^ (self class astClassNamed: #LiteralValueNode) value: anOldNode value not
 ]

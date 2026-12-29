@@ -32,7 +32,7 @@ MTSubclassReplacementOperator >> mutationsFor: aCompiledMethod with: aParseTree 
 	subclasses := self subclassesForNode: affectedNode.
 	accumulator addAll: (subclasses collect: [ :subclass |
 			 | newExpression |
-			 newExpression := RBVariableNode named: subclass name.
+			 newExpression := (self class astClassNamed: #VariableNode) named: subclass name.
 			 MTMethodMutation
 				 for: aCompiledMethod
 				 using: self
@@ -52,7 +52,7 @@ MTSubclassReplacementOperator >> newNodeFrom: anOldNode [
 	aSubclass := newClass subclasses at:
 		            (1 to: newClass subclasses size) atRandom.
 	
-	newNode := RBLiteralValueNode value: aSubclass asString.
+	newNode := (self class astClassNamed: #LiteralValueNode) value: aSubclass asString.
 
 	^ newNode
 ]

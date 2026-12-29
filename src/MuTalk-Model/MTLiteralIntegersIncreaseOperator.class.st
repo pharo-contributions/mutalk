@@ -22,5 +22,5 @@ MTLiteralIntegersIncreaseOperator >> description [
 { #category : 'applying' }
 MTLiteralIntegersIncreaseOperator >> newNodeFrom: anOldNode [
 
-	^ RBLiteralValueNode value: anOldNode value + 1
+	^ (self class astClassNamed: #LiteralValueNode) value: anOldNode value + 1
 ]

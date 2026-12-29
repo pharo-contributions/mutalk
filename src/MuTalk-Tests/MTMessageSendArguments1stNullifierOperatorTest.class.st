@@ -57,32 +57,19 @@ MTMessageSendArguments1stNullifierOperatorTest >> methodWithTwoSendersModifiedSe
 { #category : 'accessing' }
 MTMessageSendArguments1stNullifierOperatorTest >> newNodeOneSender [
 
-	^ RBMessageNode
-		  receiver: (RBVariableNode named: #o)
-		  selector: (RBSelectorNode value: #at:put:)
-		  arguments: {
-				  (RBLiteralValueNode value: nil).
-				  (RBLiteralValueNode value: 2) }
+	^ self parseExpression: 'o at: nil put: 2'
 ]
 
 { #category : 'accessing' }
 MTMessageSendArguments1stNullifierOperatorTest >> newNodeTwoSendersFirst [
 
-	^ RBMessageNode
-		  receiver: (RBVariableNode named: #o)
-		  selector: (RBSelectorNode value: #at:put:)
-		  arguments: {
-				  (RBLiteralValueNode value: nil).
-				  (RBLiteralValueNode value: 2) }
+	^ self parseExpression: 'o at: nil put: 2'
 ]
 
 { #category : 'accessing' }
 MTMessageSendArguments1stNullifierOperatorTest >> newNodeTwoSendersSecond [
 
-	^ RBMessageNode
-		  receiver: (RBVariableNode named: #o)
-		  selector: (RBSelectorNode value: #at:)
-		  arguments: { (RBLiteralValueNode value: nil) }
+	^ self parseExpression: 'o at: nil'
 ]
 
 { #category : 'accessing' }

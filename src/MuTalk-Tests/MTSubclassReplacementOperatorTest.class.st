@@ -122,42 +122,42 @@ MTSubclassReplacementOperatorTest >> methodWithTwoSendersModifiedSecond [
 { #category : 'asserts' }
 MTSubclassReplacementOperatorTest >> newNodeFirstSubclass [
 
-	^ RBVariableNode named:
+	^ self parseExpression:
 		  MTAuxiliarSubclass1ForSubclassReplacementWithManySubclasses name
 ]
 
 { #category : 'accessing' }
 MTSubclassReplacementOperatorTest >> newNodeOneSender [
 
-	^ RBVariableNode named:
+	^ self parseExpression:
 		  MTAuxiliarSubclassForSubclassReplacementOperator name
 ]
 
 { #category : 'asserts' }
 MTSubclassReplacementOperatorTest >> newNodeSecondSubclass [
 
-	^ RBVariableNode named:
+	^ self parseExpression:
 		  MTAuxiliarSubclass2ForSubclassReplacementWithManySubclasses name
 ]
 
 { #category : 'asserts' }
 MTSubclassReplacementOperatorTest >> newNodeThirdSubclass [
 
-	^ RBVariableNode named:
+	^ self parseExpression:
 		  MTAuxiliarSubclass3ForSubclassReplacementWithManySubclasses name
 ]
 
 { #category : 'accessing' }
 MTSubclassReplacementOperatorTest >> newNodeTwoSendersFirst [
 
-	^ RBVariableNode named:
+	^ self parseExpression:
 		  MTAuxiliarSubclassForSubclassReplacementOperator name
 ]
 
 { #category : 'accessing' }
 MTSubclassReplacementOperatorTest >> newNodeTwoSendersSecond [
 
-	^ RBVariableNode named:
+	^ self parseExpression:
 		  MTAuxiliarSubclassForSubclassReplacementOperatorBis name
 ]
 

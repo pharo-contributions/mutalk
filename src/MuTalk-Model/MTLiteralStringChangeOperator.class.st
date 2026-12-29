@@ -22,7 +22,7 @@ MTLiteralStringChangeOperator >> description [
 { #category : 'applying' }
 MTLiteralStringChangeOperator >> newNodeFrom: anOldNode [
 
-	^ RBLiteralValueNode value: self stringReplaced
+	^ (self class astClassNamed: #LiteralValueNode) value: self stringReplaced
 ]
 
 { #category : 'applying' }

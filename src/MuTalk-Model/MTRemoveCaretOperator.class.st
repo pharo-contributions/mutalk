@@ -32,7 +32,7 @@ MTRemoveCaretOperator >> suggestionFor: aMutation using: aMutantKillingSuggestio
 MTRemoveCaretOperator >> timesToApplyIn: aCompiledMethod with: aParseTree [ 
 
 	"ignore methods that contain only ^self"
-	(aParseTree statements asArray = { RBParseTreeSearcher treeMatching: '^ self' in: aParseTree })
+	(aParseTree statements asArray = { (self class astClassNamed: #ParseTreeSearcher) treeMatching: '^ self' in: aParseTree })
 		ifTrue: [ ^ 0 ].
 	
 	^ super timesToApplyIn: aCompiledMethod with: aParseTree 

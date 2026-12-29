@@ -21,7 +21,7 @@ MTEmptyMethodOperatorTest >> methodWithOneSenderModified [
 { #category : 'accessing' }
 MTEmptyMethodOperatorTest >> newNodeOneSender [
 
-	^ RBSequenceNode statements: #(  )
+	^ (MTAbstractMutantOperator astClassNamed: #SequenceNode) statements: #(  )
 ]
 
 { #category : 'accessing' }
